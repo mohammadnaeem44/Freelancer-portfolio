@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Image Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f0f0f0;
+        }
+        .image-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Project Image Generator</h1>
+    
+    <div class="image-container">
+        <h2>Weather App Preview</h2>
+        <canvas id="weatherCanvas" width="400" height="300"></canvas>
+        <br>
+        <button onclick="downloadCanvas('weatherCanvas', 'weather-preview.png')">Download Weather Image</button>
+    </div>
+    
+    <div class="image-container">
+        <h2>Calculator App Preview</h2>
+        <canvas id="calculatorCanvas" width="400" height="300"></canvas>
+        <br>
+        <button onclick="downloadCanvas('calculatorCanvas', 'calculator-preview.png')">Download Calculator Image</button>
+    </div>
+
+    <script>
+        // Weather App Preview
+        const weatherCanvas = document.getElementById('weatherCanvas');
+        const weatherCtx = weatherCanvas.getContext('2d');
+        
+        // Background gradient
+        const weatherGradient = weatherCtx.createLinearGradient(0, 0, 0, 300);
+        weatherGradient.addColorStop(0, '#87CEEB');
+        weatherGradient.addColorStop(1, '#4682B4');
+        weatherCtx.fillStyle = weatherGradient;
+        weatherCtx.fillRect(0, 0, 400, 300);
+        
+        // Weather icon (sun)
+        weatherCtx.fillStyle = '#FFD700';
+        weatherCtx.beginPath();
+        weatherCtx.arc(200, 100, 30, 0, 2 * Math.PI);
+        weatherCtx.fill();
+        
+        // Weather text
+        weatherCtx.fillStyle = 'white';
+        weatherCtx.font = 'bold 24px Arial';
+        weatherCtx.textAlign = 'center';
+        weatherCtx.fillText('Weather Cloud Monitor', 200, 180);
+        
+        weatherCtx.font = '16px Arial';
+        weatherCtx.fillText('Real-time weather data', 200, 210);
+        weatherCtx.fillText('Temperature • Humidity • Wind', 200, 230);
+        
+        // Calculator App Preview
+        const calculatorCanvas = document.getElementById('calculatorCanvas');
+        const calculatorCtx = calculatorCanvas.getContext('2d');
+        
+        // Background
+        calculatorCtx.fillStyle = '#2C3E50';
+        calculatorCtx.fillRect(0, 0, 400, 300);
+        
+        // Calculator body
+        calculatorCtx.fillStyle = '#34495E';
+        calculatorCtx.fillRect(50, 50, 300, 200);
+        
+        // Display
+        calculatorCtx.fillStyle = '#ECF0F1';
+        calculatorCtx.fillRect(70, 70, 260, 40);
+        calculatorCtx.fillStyle = '#2C3E50';
+        calculatorCtx.font = '20px Arial';
+        calculatorCtx.textAlign = 'right';
+        calculatorCtx.fillText('123.45', 320, 95);
+        
+        // Buttons
+        const buttons = [
+            ['C', '(', ')', '/'],
+            ['7', '8', '9', '*'],
+            ['4', '5', '6', '-'],
+            ['1', '2', '3', '+'],
+            ['0', '.', '=', '']
+        ];
+        
+        for (let row = 0; row < 5; row++) {
+            for (let col = 0; col < 4; col++) {
+                if (buttons[row][col]) {
+                    const x = 80 + col * 60;
+                    const y = 130 + row * 30;
+                    
+                    calculatorCtx.fillStyle = '#95A5A6';
+                    calculatorCtx.fillRect(x, y, 50, 25);
+                    
+                    calculatorCtx.fillStyle = '#2C3E50';
+                    calculatorCtx.font = '14px Arial';
+                    calculatorCtx.textAlign = 'center';
+                    calculatorCtx.fillText(buttons[row][col], x + 25, y + 17);
+                }
+            }
+        }
+        
+        // Title
+        calculatorCtx.fillStyle = 'white';
+        calculatorCtx.font = 'bold 18px Arial';
+        calculatorCtx.textAlign = 'center';
+        calculatorCtx.fillText('Calculator App', 200, 30);
+        
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html> 

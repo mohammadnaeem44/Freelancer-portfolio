@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Github, Linkedin } from "lucide-react";
 
 export const Footer = () => {
   return (
@@ -6,14 +6,33 @@ export const Footer = () => {
       {" "}
       <p className="text-sm text-muted-foreground">
         {" "}
-        &copy; {new Date().getFullYear()} Pedrotech.co. All rights reserved.
+        &copy; {new Date().getFullYear()} Mohammad Naeem. All rights reserved.
       </p>
-      <a
-        href="#hero"
-        className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
-      >
-        <ArrowUp size={20} />
-      </a>
+      
+      <div className="flex items-center space-x-4">
+        <a
+          href="https://github.com/mohammadnaeem44"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+        >
+          <Github size={20} />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/mohammad-naeem-18708227b"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+        >
+          <Linkedin size={20} />
+        </a>
+        <a
+          href="#hero"
+          className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors"
+        >
+          <ArrowUp size={20} />
+        </a>
+      </div>
     </footer>
   );
 };

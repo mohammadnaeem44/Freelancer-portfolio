@@ -1,0 +1,29 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="weatherGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#weatherGradient)"/>
+  
+  <!-- Sun icon -->
+  <circle cx="200" cy="100" r="30" fill="#FFD700"/>
+  
+  <!-- Weather data container -->
+  <rect x="50" y="150" width="300" height="120" fill="rgba(255,255,255,0.9)" rx="10"/>
+  
+  <!-- Weather text -->
+  <text x="200" y="180" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2C3E50">Weather Cloud Monitor</text>
+  <text x="200" y="200" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#34495E">Real-time weather data</text>
+  <text x="200" y="220" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7F8C8D">Temperature • Humidity • Wind</text>
+  <text x="200" y="240" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#7F8C8D">Cloud Cover • Search Function</text>
+  
+  <!-- Weather icons -->
+  <circle cx="100" cy="200" r="8" fill="#3498DB"/>
+  <circle cx="300" cy="200" r="8" fill="#E74C3C"/>
+  <circle cx="200" cy="250" r="8" fill="#F39C12"/>
+</svg> 

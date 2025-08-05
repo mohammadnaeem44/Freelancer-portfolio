@@ -3,32 +3,57 @@ import { ArrowRight, ExternalLink, Github } from "lucide-react";
 const projects = [
   {
     id: 1,
-    title: "SaaS Landing Page",
-    description: "A beautiful landing page app using React and Tailwind.",
-    image: "/projects/project1.png",
-    tags: ["React", "TailwindCSS", "Supabase"],
-    demoUrl: "#",
-    githubUrl: "#",
+    title: "Weather Cloud Monitor",
+    description: "A responsive weather application that displays real-time weather data including temperature, humidity, wind speed, and cloud cover. Features a clean, modern interface with search functionality.",
+    image: "/projects/weather-preview.svg",
+    tags: ["JavaScript", "Weather API", "Responsive Design", "Web App"],
+    demoUrl: "https://mohammadnaeem44.github.io/Weather-website/",
+    githubUrl: "https://github.com/mohammadnaeem44",
   },
   {
     id: 2,
-    title: "Orbit Analytics Dashboard",
-    description:
-      "Interactive analytics dashboard with data visualization and filtering capabilities.",
+    title: "Calculator App",
+    description: "A fully functional calculator with a clean interface supporting basic arithmetic operations. Features include clear function, responsive design, and intuitive user experience.",
+    image: "/projects/calculator-preview.svg",
+    tags: ["JavaScript", "Calculator", "Web App", "UI/UX"],
+    demoUrl: "https://mohammadnaeem44.github.io/Codealpha_Calculator/",
+    githubUrl: "https://github.com/mohammadnaeem44",
+  },
+  {
+    id: 3,
+    title: "AI-Based Crop Disease Detection",
+    description: "Mobile app for early plant disease detection using machine learning and Grad-CAM visualization. Tested EfficientNet B0, MobileNetV3+, Attention models.",
+    image: "/projects/project3.png",
+    tags: ["TensorFlow", "Computer Vision", "Mobile App", "Grad-CAM"],
+    demoUrl: "#",
+    githubUrl: "https://github.com/mohammadnaeem44",
+  },
+  {
+    id: 4,
+    title: "Diabetic Retinopathy Detection",
+    description: "Deep learning-powered diagnostic system trained on retinal images. Capable of early-stage detection using CNNs with mobile deployment in mind.",
+    image: "/projects/project1.png",
+    tags: ["Deep Learning", "CNN", "Medical AI", "TensorFlow Lite"],
+    demoUrl: "#",
+    githubUrl: "https://github.com/mohammadnaeem44",
+  },
+  {
+    id: 5,
+    title: "3D Modeling Portfolio",
+    description: "Over 2.5 years at Knight Studio as a 3D modeler for games. Specialized in Roblox asset creation using Blender and Substance Painter.",
     image: "/projects/project2.png",
-    tags: ["TypeScript", "D3.js", "Next.js"],
+    tags: ["Blender", "Substance Painter", "Roblox Studio", "3D Modeling"],
     demoUrl: "#",
     githubUrl: "#",
   },
   {
-    id: 3,
-    title: "E-commerce Platform",
-    description:
-      "Full-featured e-commerce platform with user authentication and payment processing.",
+    id: 6,
+    title: "React Portfolio Websites",
+    description: "Multiple portfolio and landing pages using Tailwind CSS, semantic HTML, and React components. Deployed using Vercel and Netlify.",
     image: "/projects/project3.png",
-    tags: ["React", "Node.js", "Stripe"],
+    tags: ["React", "Tailwind CSS", "Vercel", "Netlify"],
     demoUrl: "#",
-    githubUrl: "#",
+    githubUrl: "https://github.com/mohammadnaeem44",
   },
 ];
 
@@ -62,8 +87,8 @@ export const ProjectsSection = () => {
 
               <div className="p-6">
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
+                  {project.tags.map((tag, index) => (
+                    <span key={index} className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
                       {tag}
                     </span>
                   ))}
@@ -100,7 +125,7 @@ export const ProjectsSection = () => {
           <a
             className="cosmic-button w-fit flex items-center mx-auto gap-2"
             target="_blank"
-            href="https://github.com/machadop1407"
+            href="https://github.com/mohammadnaeem44"
           >
             Check My Github <ArrowRight size={16} />
           </a>
